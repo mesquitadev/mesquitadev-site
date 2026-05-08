@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paulo Mesquita — Senior Software Engineer · Tech Lead</title>
+<meta name="description" content="Engenheiro de software sênior e Tech Lead — Java, Spring, React, microsserviços e cloud." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css" />
+</head>
+<body>
+
+<!-- Background grid -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow g1" aria-hidden="true"></div>
+<div class="bg-glow g2" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#top" class="brand">
+    <span class="brand-dot"></span>
+    <span class="brand-text">mesquita<span class="brand-accent">.dev</span></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#about" data-i18n="nav.about">sobre</a>
+    <a href="#stack" data-i18n="nav.stack">stack</a>
+    <a href="#experience" data-i18n="nav.experience">experiência</a>
+    <a href="#projects" data-i18n="nav.projects">projetos</a>
+    <a href="#oss" data-i18n="nav.oss">open source</a>
+    <a href="#contact" data-i18n="nav.contact">contato</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+      <span class="lang-pill" data-lang="pt">PT</span>
+      <span class="lang-pill" data-lang="en">EN</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span data-i18n="hero.eyebrow">Disponível para projetos · São Luís, MA · Remoto</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-name">Paulo Mesquita</span>
+        <span class="hero-role" data-i18n="hero.role">
+          Constrói <em>sistemas resilientes</em> para empresas que não podem cair.
+        </span>
+      </h1>
+      <p class="hero-lede" data-i18n="hero.lede">
+        Engenheiro de software sênior e Tech Lead com ~10 anos em produto. Lidero arquiteturas
+        distribuídas em <b>Java/Spring</b>, <b>React/Next</b> e <b>cloud</b> para
+        bancos, varejo, energia e governo.
+      </p>
+      <div class="hero-meta">
+        <span><i></i>Banco do Brasil</span>
+        <span><i></i>Bradesco</span>
+        <span><i></i>Grupo Mateus</span>
+        <span><i></i>Equatorial</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary"><span data-i18n="hero.cta1">Conversar sobre um projeto</span> <span class="arrow">→</span></a>
+        <a href="Curriculo - Paulo Mesquita.pdf" class="btn btn-ghost" download>
+          <span class="ic">↓</span> <span data-i18n="hero.cta2">Baixar currículo</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Terminal -->
+    <div class="hero-right">
+      <div class="terminal" id="terminal" role="region" aria-label="Interactive terminal">
+        <div class="terminal-bar">
+          <span class="tdot tdot-r"></span>
+          <span class="tdot tdot-y"></span>
+          <span class="tdot tdot-g"></span>
+          <span class="tterm">~/mesquitadev — zsh</span>
+        </div>
+        <div class="terminal-body" id="termBody">
+          <div class="line"><span class="tprompt">~/mesquitadev</span> <span class="tdollar">$</span> <span class="tcmd">whoami</span></div>
+          <div class="line tout">paulo victor mesquita · senior software engineer · tech lead</div>
+          <div class="line"><span class="tprompt">~/mesquitadev</span> <span class="tdollar">$</span> <span class="tcmd">help</span></div>
+          <div class="line tout">
+            <span class="tcmd">about</span> · <span class="tcmd">stack</span> · <span class="tcmd">experience</span> · <span class="tcmd">projects</span> · <span class="tcmd">contact</span> · <span class="tcmd">clear</span>
+          </div>
+        </div>
+        <div class="terminal-input">
+          <span class="tprompt">~/mesquitadev</span>
+          <span class="tdollar">$</span>
+          <input id="termInput" autocomplete="off" spellcheck="false" />
+          <span class="caret"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION HEADER COMPONENT -->
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sec-head reveal">
+    <div class="sec-num">01</div>
+    <h2 data-i18n="about.title">Sobre</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="sec-body about-grid">
+    <div class="about-col reveal">
+      <p data-i18n="about.p1">
+        Sou engenheiro de software com cerca de <b>10 anos</b> entregando produtos em
+        <b>setores regulados e críticos</b> — financeiro (Banco do Brasil, Bradesco), logístico
+        (Grupo Mateus), energia (Equatorial), governo e construção civil.
+      </p>
+      <p data-i18n="about.p2">
+        Como <b>Tech Lead</b>, traduzo requisitos ambíguos em arquitetura clara, estabeleço padrões
+        que escalam com o time e garanto entregas previsíveis. Acredito em decisões deliberadas:
+        escolha consciente de stack, observabilidade desde o dia um e mentoria contínua.
+      </p>
+      <p data-i18n="about.p3">
+        Atualmente lidero <b>5 produtos simultâneos</b> na AlphaTech IA, atendendo clientes de
+        energia, governo, food service e construção civil.
+      </p>
+    </div>
+    <aside class="about-stats reveal">
+      <div class="stat">
+        <div class="stat-num">~10</div>
+        <div class="stat-lbl" data-i18n="about.stat1">anos em produto</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-lbl" data-i18n="about.stat2">produtos sob liderança</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-lbl" data-i18n="about.stat3">tecnologias em produção</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-lbl" data-i18n="about.stat4">setores atendidos</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="sec" id="stack">
+  <div class="sec-head reveal">
+    <div class="sec-num">02</div>
+    <h2 data-i18n="stack.title">Stack</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="sec-body stack-grid"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="sec-head reveal">
+    <div class="sec-num">03</div>
+    <h2 data-i18n="experience.title">Experiência</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="sec-body timeline" id="timeline"></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="sec-head reveal">
+    <div class="sec-num">04</div>
+    <h2 data-i18n="projects.title">Projetos em destaque</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="sec-body projects-grid" id="projectsGrid"></div>
+</section>
+
+<!-- OSS / GITHUB -->
+<section class="sec" id="oss">
+  <div class="sec-head reveal">
+    <div class="sec-num">05</div>
+    <h2 data-i18n="oss.title">Open Source</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="sec-body oss-grid">
+    <div class="oss-card reveal">
+      <div class="oss-icon">{ }</div>
+      <h3 data-i18n="oss.c1.title">Bibliotecas internas</h3>
+      <p data-i18n="oss.c1.desc">Mantenho módulos compartilhados de logging, autenticação e clients HTTP entre os times.</p>
+    </div>
+    <div class="oss-card reveal">
+      <div class="oss-icon">⌘</div>
+      <h3 data-i18n="oss.c2.title">CLI tools</h3>
+      <p data-i18n="oss.c2.desc">Pequenas ferramentas em Node/TS para automatizar setup de microsserviços e geração de boilerplate.</p>
+    </div>
+    <div class="oss-card reveal">
+      <div class="oss-icon">↗</div>
+      <h3 data-i18n="oss.c3.title">github.com/mesquitadev</h3>
+      <p data-i18n="oss.c3.desc">Experimentos, snippets e estudos públicos. Também onde mantenho meus dotfiles.</p>
+      <a href="https://github.com/mesquitadev" target="_blank" rel="noopener" class="oss-link">github.com/mesquitadev →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING / BLOG -->
+<section class="sec" id="writing">
+  <div class="sec-head reveal">
+    <div class="sec-num">06</div>
+    <h2 data-i18n="writing.title">Escrita</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="sec-body writing-grid" id="writingGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="sec-head reveal">
+    <div class="sec-num">07</div>
+    <h2 data-i18n="contact.title">Contato</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="sec-body contact-grid">
+    <div class="contact-pitch reveal">
+      <h3 data-i18n="contact.pitch">Vamos construir algo bom juntos.</h3>
+      <p data-i18n="contact.sub">Aberto a oportunidades sêniores, projetos de consultoria e conversas técnicas.</p>
+      <ul class="contact-list">
+        <li><span class="lbl">email</span><a href="mailto:mesquitadev@gmail.com">mesquitadev@gmail.com</a></li>
+        <li><span class="lbl">whatsapp</span><a href="https://wa.me/5598991741075">+55 98 9 9174 1075</a></li>
+        <li><span class="lbl">linkedin</span><a href="https://linkedin.com/in/mesquitadev" target="_blank" rel="noopener">/in/mesquitadev</a></li>
+        <li><span class="lbl">github</span><a href="https://github.com/mesquitadev" target="_blank" rel="noopener">/mesquitadev</a></li>
+      </ul>
+    </div>
+    <form class="contact-form reveal" id="contactForm">
+      <label>
+        <span data-i18n="contact.name">Nome</span>
+        <input type="text" name="name" required />
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" required />
+      </label>
+      <label>
+        <span data-i18n="contact.msg">Mensagem</span>
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary">
+        <span data-i18n="contact.send">Enviar mensagem</span> <span class="arrow">→</span>
+      </button>
+      <p class="form-hint" data-i18n="contact.hint">Abre seu cliente de email com a mensagem pronta.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="brand-dot"></span>
+      <span>mesquita<span class="brand-accent">.dev</span></span>
+    </div>
+    <div class="footer-meta">
+      <span data-i18n="footer.built">Construído em HTML, CSS e JavaScript puro · sem frameworks</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/mesquitadev" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/mesquitadev" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:mesquitadev@gmail.com">Email</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Paulo Victor Mesquita</span>
+    <span class="footer-tagline" data-i18n="footer.tagline">build resilient systems</span>
+  </div>
+</footer>
+
+<script src="site-data.js"></script>
+<script src="site-i18n.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
