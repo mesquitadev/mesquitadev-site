@@ -1,46 +1,31 @@
 "use client";
 
 import { useLanguage } from "@/lib/LanguageContext";
-import { Terminal } from "./Terminal";
+import { CV_PATH } from "@/lib/i18n";
+import { SystemMap } from "./SystemMap";
 
 export function Hero() {
-  const { t } = useLanguage();
-
+  const { t, lang } = useLanguage();
   return (
-    <section className="hero">
-      <div className="hero-grid">
-        <div className="hero-left">
-          <div className="eyebrow">
-            <span className="dot" />
-            <span>{t("hero.eyebrow")}</span>
-          </div>
-          <h1 className="hero-title">
-            <span className="hero-name">Paulo Mesquita</span>
-            <span
-              className="hero-role"
-              dangerouslySetInnerHTML={{ __html: t("hero.role") }}
-            />
-          </h1>
-          <p className="hero-lede" dangerouslySetInnerHTML={{ __html: t("hero.lede") }} />
-          <div className="hero-meta">
-            <span><i />Banco do Brasil</span>
-            <span><i />Bradesco</span>
-            <span><i />Grupo Mateus</span>
-            <span><i />Equatorial</span>
-          </div>
+    <section className="hero" id="top">
+      <div className="shell hero-grid">
+        <div className="hero-copy">
+          <h1>Paulo Victor<br/><span>Mesquita.</span></h1>
+          <p className="hero-role">Senior Software Engineer</p>
+          <p className="hero-lede">{t("hero.lede")}</p>
           <div className="hero-cta">
-            <a href="#contact" className="btn btn-primary">
-              <span>{t("hero.cta1")}</span> <span className="arrow">→</span>
-            </a>
-            <a href="/Curriculo - Paulo Mesquita.pdf" className="btn btn-ghost" download>
-              <span className="ic">↓</span> <span>{t("hero.cta2")}</span>
-            </a>
+            <a href={CV_PATH[lang]} className="btn btn-primary" download>{t("hero.cta2")}</a>
+            <a href="#projects" className="btn btn-ghost">{t("projects.link")}</a>
           </div>
+          <p className="hero-location">{t("hero.eyebrow")}</p>
         </div>
-
-        <div className="hero-right">
-          <Terminal />
-        </div>
+        <SystemMap />
+      </div>
+      <div className="shell hero-proof" aria-label={lang === "pt" ? "Resumo profissional" : "Professional summary"}>
+        <div><strong>7+</strong><span>{t("about.stat1")}</span></div>
+        <div><strong>5</strong><span>{t("about.stat2")}</span></div>
+        <div><strong>2</strong><span>{t("about.stat3")}</span></div>
+        <p>{t("hero.proof")}</p>
       </div>
     </section>
   );

@@ -25,7 +25,7 @@ src/
     data.ts                 stack, timeline, projects, writing
     i18n.ts                 PT/EN dictionaries
     LanguageContext.tsx     language provider + hook
-public/                     static assets (drop the CV PDF here)
+public/                     static assets, including the PT/EN résumé PDFs
 _legacy/                    original HTML/CSS/JS for reference
 ```
 
@@ -47,7 +47,7 @@ Deploy targets the `out/` directory. Configured for **Netlify** via `netlify.tom
 ## i18n
 
 Two languages (PT, EN) toggled in the navbar. Persisted to `localStorage`.
-Strings live in `src/lib/i18n.ts`; data in `src/lib/data.ts`.
+Strings live in `src/lib/i18n.ts`; data in `src/lib/data.ts`. The résumé button and terminal use the same locale-specific paths in `CV_PATH`.
 
 ## License
 

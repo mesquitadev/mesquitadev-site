@@ -4,22 +4,22 @@ import { RevealRoot } from "@/components/RevealRoot";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Paulo Mesquita — Senior Software Engineer · Tech Lead",
+  title: "Paulo Mesquita — Senior Software Engineer",
   description:
-    "Engenheiro de software sênior e Tech Lead — Java, Spring, React, microsserviços e cloud.",
+    "Senior Software Engineer | Java, Spring Boot, arquitetura de software, microsserviços, Kubernetes e AWS.",
   authors: [{ name: "Paulo Mesquita" }],
   openGraph: {
-    title: "Paulo Mesquita — Senior Software Engineer · Tech Lead",
+    title: "Paulo Mesquita — Senior Software Engineer",
     description:
-      "Engenheiro de software sênior e Tech Lead — Java, Spring, React, microsserviços e cloud.",
+      "Senior Software Engineer | Java, Spring Boot, arquitetura de software, microsserviços, Kubernetes e AWS.",
     type: "website",
     locale: "pt_BR",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Paulo Mesquita — Senior Software Engineer · Tech Lead",
+    card: "summary",
+    title: "Paulo Mesquita — Senior Software Engineer",
     description:
-      "Engenheiro de software sênior e Tech Lead — Java, Spring, React, microsserviços e cloud.",
+      "Senior Software Engineer | Java, Spring Boot, arquitetura de software, microsserviços, Kubernetes e AWS.",
   },
 };
 
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" data-theme="dark">
+    <html lang="pt-BR">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

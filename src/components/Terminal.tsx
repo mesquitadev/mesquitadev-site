@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { CV_PATH } from "@/lib/i18n";
 import { useLanguage } from "@/lib/LanguageContext";
 
 type Line = { html: string; isCommand: boolean };
@@ -91,10 +92,10 @@ export function Terminal() {
       case "resume":
         write(
           lang === "pt"
-            ? "baixando Curriculo - Paulo Mesquita.pdf …"
-            : "downloading Curriculo - Paulo Mesquita.pdf …"
+            ? "baixando currículo …"
+            : "downloading résumé …"
         );
-        window.location.href = "/Curriculo - Paulo Mesquita.pdf";
+        window.location.href = CV_PATH[lang];
         break;
       case "lang":
       case "lang en":
