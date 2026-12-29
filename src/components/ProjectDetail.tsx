@@ -1,98 +1,32 @@
 "use client";
-
 import Link from "next/link";
 import { useLanguage } from "@/lib/LanguageContext";
+import { CV_PATH } from "@/lib/i18n";
 import type { Project } from "@/lib/data";
-
 export function ProjectDetail({ project: p }: { project: Project }) {
-  const { lang } = useLanguage();
-
-  const title = lang === "pt" ? p.titlePT : p.titleEN;
-  const desc = lang === "pt" ? p.descPT : p.descEN;
-  const role = lang === "pt" ? p.rolePT : p.roleEN;
-  const sector = lang === "pt" ? p.sectorPT : p.sectorEN;
-  const long = lang === "pt" ? p.longPT : p.longEN;
-  const highlights = lang === "pt" ? p.highlightsPT : p.highlightsEN;
-
-  return (
-    <article className="project-page">
-      <Link href="/#projects" className="project-back">
-        ← {lang === "pt" ? "voltar para projetos" : "back to projects"}
-      </Link>
-
-      <header className="project-hero">
-        <span className="project-tag">{p.tag}</span>
-        <h1>{title}</h1>
-        <p className="project-lede">{desc}</p>
-
-        <dl className="project-meta">
-          {p.client && (
-            <div>
-              <dt>{lang === "pt" ? "cliente" : "client"}</dt>
-              <dd>{p.client}</dd>
-            </div>
-          )}
-          {role && (
-            <div>
-              <dt>{lang === "pt" ? "papel" : "role"}</dt>
-              <dd>{role}</dd>
-            </div>
-          )}
-          {p.period && (
-            <div>
-              <dt>{lang === "pt" ? "período" : "period"}</dt>
-              <dd>{p.period}</dd>
-            </div>
-          )}
-          {sector && (
-            <div>
-              <dt>{lang === "pt" ? "setor" : "sector"}</dt>
-              <dd>{sector}</dd>
-            </div>
-          )}
-        </dl>
-      </header>
-
-      {long && long.length > 0 && (
-        <section className="project-section">
-          <h2>{lang === "pt" ? "sobre o projeto" : "about the project"}</h2>
-          {long.map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </section>
-      )}
-
-      {highlights && highlights.length > 0 && (
-        <section className="project-section">
-          <h2>{lang === "pt" ? "destaques" : "highlights"}</h2>
-          <ul className="project-highlights">
-            {highlights.map((h, i) => (
-              <li key={i}>{h}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className="project-section">
-        <h2>{lang === "pt" ? "stack" : "stack"}</h2>
-        <div className="project-stack">
-          {p.stack.map((s) => (
-            <span key={s} className="chip">
-              {s}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <div className="project-footer-cta">
-        <Link href="/#contact" className="btn btn-primary">
-          <span>{lang === "pt" ? "Conversar sobre um projeto" : "Let's talk about a project"}</span>{" "}
-          <span className="arrow">→</span>
-        </Link>
-        <Link href="/#projects" className="btn btn-ghost">
-          <span>{lang === "pt" ? "Outros projetos" : "More projects"}</span>
-        </Link>
-      </div>
-    </article>
-  );
+  const { lang, t } = useLanguage();
+  const pt=lang==="pt";
+  const long = (pt ? p.longPT : p.longEN) ?? [];
+  const highlights = (pt ? p.highlightsPT : p.highlightsEN) ?? [];
+  return <article className="project-page">
+    <header className="project-hero"><div className="shell">
+      <Link className="project-back" href="/#projects">{pt ? "Voltar aos projetos" : "Back to projects"}</Link>
+      <p className="project-sector">{pt ? p.sectorPT : p.sectorEN} · {pt ? p.rolePT : p.roleEN}</p>
+      <h1>{pt ? p.titlePT : p.titleEN}</h1><p className="project-lede">{pt ? p.descPT : p.descEN}</p>
+      <p className="detail-stack">{p.stack.join(" · ")}</p>
+    </div></header>
+    <section className="sec detail-content"><div className="shell">
+      {long[0] && <div className="detail-row"><h2>{pt ? "Contexto" : "Context"}</h2><p>{long[0]}</p></div>}
+      {long.length>1 && <div className="detail-row"><h2>{pt ? "Minha contribuição" : "My contribution"}</h2><div>{long.slice(1).map((x,i)=><p key={i}>{x}</p>)}</div></div>}
+    </div></section>
+    <section className="sec detail-technical"><div className="shell">
+      <h2>{pt ? "Contribuições técnicas" : "Technical contributions"}</h2>
+      <ul className="project-highlights">{highlights.map((x,i)=><li key={i}>{x}</li>)}</ul>
+      <p className="detail-stack">{p.stack.join(" · ")}</p>
+    </div></section>
+    <section className="sec detail-contact"><div className="shell">
+      <h2>{t("contact.pitch")}</h2><a className="contact-email" href="mailto:mesquitadev@gmail.com">mesquitadev@gmail.com</a>
+      <div className="hero-cta"><a href={CV_PATH[lang]} className="btn btn-primary" download>{t("hero.cta2")}</a><Link href="/#projects" className="btn btn-ghost">{pt ? "Ver todos os projetos" : "All projects"}</Link></div>
+    </div></section>
+  </article>;
 }

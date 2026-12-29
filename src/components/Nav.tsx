@@ -2,34 +2,29 @@
 
 import { useLanguage } from "@/lib/LanguageContext";
 
-export function Nav() {
-  const { lang, toggle, t } = useLanguage();
-
+export function Nav({ detail = false }: { detail?: boolean }) {
+  const { lang, setLang, t } = useLanguage();
+  const base = detail ? "/" : "";
+  const links = [["experience","nav.experience"],["projects","nav.projects"],["oss","nav.oss"],["contact","nav.contact"]];
   return (
     <header className="nav">
-      <a href="#top" className="brand">
-        <span className="brand-dot" />
-        <span className="brand-text">
-          mesquita<span className="brand-accent">.dev</span>
-        </span>
-      </a>
-      <nav className="nav-links">
-        <a href="#about">{t("nav.about")}</a>
-        <a href="#stack">{t("nav.stack")}</a>
-        <a href="#experience">{t("nav.experience")}</a>
-        <a href="#projects">{t("nav.projects")}</a>
-        <a href="#oss">{t("nav.oss")}</a>
-        <a href="#contact">{t("nav.contact")}</a>
-      </nav>
-      <div className="nav-actions">
-        <button className="lang-toggle" onClick={toggle} aria-label="Toggle language">
-          <span className={`lang-pill${lang === "pt" ? " active" : ""}`} data-lang="pt">
-            PT
-          </span>
-          <span className={`lang-pill${lang === "en" ? " active" : ""}`} data-lang="en">
-            EN
-          </span>
-        </button>
+      <div className="shell nav-inner">
+        <a className="brand" href={detail ? "/" : "#top"}>mesquita<span>.dev</span></a>
+        <nav className="nav-links" aria-label={lang === "pt" ? "Navegação principal" : "Main navigation"}>
+          {links.map(([id,key]) => <a href={base + "#" + id} key={id}>{t(key)}</a>)}
+        </nav>
+        <div className="nav-actions">
+          <div className="lang-toggle" aria-label={lang === "pt" ? "Idioma" : "Language"} role="group">
+            <button onClick={() => setLang("pt")} aria-pressed={lang === "pt"}>PT</button>
+            <button onClick={() => setLang("en")} aria-pressed={lang === "en"}>EN</button>
+          </div>
+          <details className="mobile-menu">
+            <summary>Menu</summary>
+            <nav aria-label={lang === "pt" ? "Menu móvel" : "Mobile menu"}>
+              {links.map(([id,key]) => <a href={base + "#" + id} key={id} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>{t(key)}</a>)}
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   );
